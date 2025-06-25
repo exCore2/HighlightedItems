@@ -296,7 +296,12 @@ public class HighlightedItems : BaseSettingsPlugin<Settings>
                     foreach (var item in GameController.IngameState.ServerData.PlayerInventories[0].Inventory.InventorySlotItems.Where(x => itemFilter(x.Item)))
                     {
                         var rect = item.GetClientRect();
-                        Graphics.DrawFrame(rect.TopLeft, rect.BottomRight, Settings.CustomFilterFrameColor, Settings.CustomFilterFrameThickness);
+                        var deflateFactor = Settings.CustomFilterBorderDeflation / 200.0;
+                        var deflateWidth = (int)(rect.Width * deflateFactor + Settings.CustomFilterFrameThickness / 2);
+                        var deflateHeight = (int)(rect.Height * deflateFactor + Settings.CustomFilterFrameThickness / 2);
+                        rect.Inflate(-deflateWidth, -deflateHeight);
+
+                        Graphics.DrawFrame(rect.TopLeft, rect.BottomRight, Settings.CustomFilterFrameColor, Settings.CustomFilterBorderRounding, Settings.CustomFilterFrameThickness, 0);
                     }
                 }
 
