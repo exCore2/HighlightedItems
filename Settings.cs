@@ -67,5 +67,9 @@ public class Settings : ISettings
     public List<string> SavedFilters { get; set; } = [];
 
     [IgnoreMenu]
+    public List<SavedFilter> SavedFilterEntries { get; set; } = [];
+
+    [IgnoreMenu]
     public bool OpenSavedFilterList { get; set; } = true;
+
 }
