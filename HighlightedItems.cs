@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ExileCore2.Shared.Enums;
-using ImGuiNET;
 using System;
 using System.Collections.Concurrent;
 using System.Diagnostics;
@@ -19,6 +18,7 @@ using ExileCore2.PoEMemory.Components;
 using ExileCore2.Shared;
 using ExileCore2.Shared.Helpers;
 using GameOffsets2.Native;
+using Hexa.NET.ImGui;
 using ItemFilterLibrary;
 using RectangleF = ExileCore2.Shared.RectangleF;
 using Vector2 = System.Numerics.Vector2;
@@ -806,12 +806,12 @@ public class HighlightedItems : BaseSettingsPlugin<Settings>
 
     private void DrawIgnoredCellsSettings()
     {
-        ImGui.BeginChild("##IgnoredCellsMain", new Vector2(ImGui.GetContentRegionAvail().X, 204f), ImGuiChildFlags.Border,
+        ImGui.BeginChild("##IgnoredCellsMain", new Vector2(ImGui.GetContentRegionAvail().X, 204f), ImGuiChildFlags.Borders,
             ImGuiWindowFlags.NoScrollWithMouse);
         ImGui.Text("Ignored Inventory Slots (checked = ignored)");
 
         var contentRegionAvail = ImGui.GetContentRegionAvail();
-        ImGui.BeginChild("##IgnoredCellsCels", new Vector2(contentRegionAvail.X, contentRegionAvail.Y), ImGuiChildFlags.Border,
+        ImGui.BeginChild("##IgnoredCellsCels", new Vector2(contentRegionAvail.X, contentRegionAvail.Y), ImGuiChildFlags.Borders,
             ImGuiWindowFlags.NoScrollWithMouse);
 
         for (int y = 0; y < 5; ++y)
