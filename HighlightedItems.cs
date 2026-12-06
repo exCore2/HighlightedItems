@@ -52,8 +52,8 @@ public class HighlightedItems : BaseSettingsPlugin<Settings>
     public override bool Initialise()
     {
         MigrateLegacySavedFilters();
-        Graphics.InitImage(Path.Combine(DirectoryFullName, "images\\pick.png").Replace('\\', '/'), false);
-        Graphics.InitImage(Path.Combine(DirectoryFullName, "images\\pickL.png").Replace('\\', '/'), false);
+        Graphics.InitImage("pick.png", Path.Combine(DirectoryFullName, "images", "pick.png"));
+        Graphics.InitImage("pickL.png", Path.Combine(DirectoryFullName, "images", "pickL.png"));
 
         return true;
     }
